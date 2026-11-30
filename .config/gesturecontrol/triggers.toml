@@ -10,12 +10,32 @@ spreadThreshold = 0.4
 checkHz = 2
 enabled = true
 idleSeconds = 60
+# Exit 0 = skip this absence blank: a fullscreen window (Sunshine couch gaming) or an idle inhibit keeps the screens on.
+blankVetoCommand = "printf '{\"type\":\"get_state\"}\\n' | socat -t1 - UNIX-CONNECT:$XDG_RUNTIME_DIR/rubix.sock | jq -e '.fullscreen_active or .idle_inhibited'"
 motionThreshold = 5
 pauseHandsWhenAbsent = true
 poseCheckMode = "fallback"
 poseDetection = true
 poseMinConfidence = 0.5
 useMotionDetection = false
+# Master switch for presence clips: short camera clips saved when the screen wakes, when you type while the screen is blanked, and now and then while you work, for training a better presence check
+presenceCapture = true
+# Seconds after a screen wake in which keyboard or mouse use marks the wake as confirmed; otherwise it is marked skeptical
+confirmSeconds = 180
+# Minutes between routine clips saved while you are at the desk and using the keyboard or mouse
+steadyClipMinutes = 30
+# Most clips kept per label; the oldest are deleted beyond this
+presenceMaxClips = 60
+# Where presence clips are stored, one folder per label
+clipDir = "~/.local/share/gesturecontrol/clips"
+# A detected skeleton only counts as you being there when the trained presence model says so, so a ghost skeleton (the pegboard above the empty chair) no longer wakes the screen or keeps it from blanking; false to count every skeleton
+presenceModel = true
+# Lowest model probability at which a skeleton counts as you; leave out to use the value stored with the model
+presenceThreshold = 0.5
+# Consecutive presence checks (checkHz per second) that must see you before a blanked screen wakes; a lit screen needs only one
+wakeConfirmChecks = 2
+# Fewest minutes between clips saved of skeletons the model turned away while the screen was blanked, for reviewing what it rejected
+rejectedClipMinutes = 10
 
 [[poses]]
 name = "FIST"
@@ -149,7 +169,7 @@ trigger = { hand = "either", metric = "angle", range = [0, 1], type = "continuou
 [[bindings]]
 name = "focusWindow"
 require = [{hand = "either", pose = "Double L"}]
-trigger = { type = "continuous", metric = "pinchDistance", range = [0.1, 0.2], hysteresis = 0.1, hand = "left" }
+trigger = { hand = "left", hysteresis = 0.1, metric = "pinchDistance", range = [0.1, 0.2], type = "continuous" }
 
 [[bindings]]
 name = "play_pause"
@@ -158,12 +178,12 @@ trigger = { hand = "left", stepDwellMs = 500, steps = ["FIST", "FIVE"], type = "
 [[bindings]]
 name = "rotateColumnsLeft"
 require = [{hand = "either", pose = "TWO"}]
-trigger = { direction = "left", hand = "either", minDisplacement = 0.3, type = "swipe" }
+trigger = { type = "swipe", direction = "left", minDisplacement = 0.2, hand = "either" }
 
 [[bindings]]
 name = "rotateColumnsRight"
 require = [{hand = "either", pose = "TWO"}]
-trigger = { direction = "right", hand = "either", minDisplacement = 0.1, type = "swipe" }
+trigger = { type = "swipe", direction = "right", minDisplacement = 0.2, hand = "either" }
 
 [[bindings]]
 name = "toggleGestureControl"
@@ -183,6 +203,16 @@ hysteresisOff = 4
 name = "headphones"
 # Samples whose top class probability is below this are ignored; 0 uses every sample
 minConfidence = 0.0
+# Only change state around a hand reaching the head
+handGate = true
+# How close a hand must come to an ear or the top of the head, in head-widths
+handRadius = 1.0
+# How long a change can still land after the hand leaves the head
+handWindowSeconds = 4.0
+# Back in frame after this long away also allows a change (taken off out of view)
+reacquireSeconds = 60.0
+# Without a hand at the head, flip only after this many agreeing samples; 0 = never
+lockedHysteresis = 20
 
 [capture]
 # Keeps the last few seconds of camera frames so a misfire can be saved on demand
