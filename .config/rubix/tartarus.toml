@@ -151,8 +151,9 @@
 # whenever it gets a real job, at which point remap it in Razer.conf to a plain
 # key rather than binding Caps_Lock here.
 
-# T12 a
-"Super+Control+a" = "FocusWindowLeft"
+# T12 a -- tap walks a stacked group backwards (StackPrev); at the start of the
+# stack, or on a group that is not stacked, it falls through to FocusWindowLeft.
+"Super+Control+a" = ["StackPrev", "FocusWindowLeft"]
 "Super+Control+Alt+a" = "MoveFocusedWindowLeft"
 "Super+Control+Shift+A" = "MoveActiveColumnLeft"
 "Super+Control+Alt+Shift+A" = "SwapGroupLeft"
@@ -166,8 +167,9 @@
 "Super+Control+Shift+S" = "ScrollColumnDown"
 "Super+Control+Alt+Shift+S" = "SwapGroupDown"
 
-# T14 d
-"Super+Control+d" = "FocusWindowRight"
+# T14 d -- tap walks a stacked group forwards (StackNext); at the end of the
+# stack, or on a group that is not stacked, it falls through to FocusWindowRight.
+"Super+Control+d" = ["StackNext", "FocusWindowRight"]
 "Super+Control+Alt+d" = "MoveFocusedWindowRight"
 "Super+Control+Shift+D" = "MoveActiveColumnRight"
 "Super+Control+Alt+Shift+D" = "SwapGroupRight"

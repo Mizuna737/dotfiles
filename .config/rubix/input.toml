@@ -127,19 +127,17 @@ mouse_follows_focus = true
 # devices/scimitar.lua ("S5 tap => promote focused window"). keyd emits the same
 # chord from two places: mouse.conf maps S5, and keyboard.conf maps the Tartarus
 # enter key, so either reaches this.
-# Two-stage, like Awesome's promoteFocusedWindow, but staged by area rather than
-# by position: first press fills the window's own group (covering its tiling
-# siblings, leaving the other columns visible), second press fills the monitor
-# work area, third returns it to its tile. A window alone in its group has no
-# siblings to cover, so it skips straight to the monitor stage. Any grid
-# movement or focus change drops it back (mirroring the rc.lua unfocus handler).
-"Super+Control+F5" = "ToggleMaximize"
-# Same ring walked backwards, on Shift + S5: straight to monitor-maximized,
-# then back down to the group, then released. keyd emits S5 as a plain macro
-# (leftmeta+leftcontrol+f5), so a held Shift rides along and arrives here as
-# the shifted chord -- no keyd change needed. F-keys keep their keysym under
-# Shift, so unlike the Shift+letter binds above the final token stays "F5".
-"Super+Control+Shift+F5" = "ToggleMaximizeReverse"
+# ToggleStack stacks the focused window's group: every window in it takes the
+# group's whole rect with the focused one on top, and the group stays stacked
+# (through focus moves, rotation, scrolling) until toggled again.
+"Super+Control+F5" = "ToggleStack"
+# ToggleMaximize on Shift + S5 is a temporary stack at monitor size: the group
+# fills the work area until focus leaves it. StackNext/StackPrev walk it without
+# releasing. keyd emits S5 as a plain macro (leftmeta+leftcontrol+f5), so a held
+# Shift rides along and arrives here as the shifted chord -- no keyd change
+# needed. F-keys keep their keysym under Shift, so unlike the Shift+letter binds
+# above the final token stays "F5".
+"Super+Control+Shift+F5" = "ToggleMaximize"
 # Fullscreen windows sit outside the grid entirely, so no directional nav
 # chord can reach one once it loses focus. This is the way back.
 "Super+f" = "FocusFullscreen"
