@@ -19,13 +19,10 @@ Environment=LD_LIBRARY_PATH=/home/max/.local/share/gesturecontrol/cuda_shims
 # which misclassifies. Leading '-' so a missing or busy camera cannot stop the
 # engine from starting.
 #
-# EXPOSURE_TIME=0 deliberately leaves auto-exposure ON and pins only the
-# controls that have one correct value (white balance, focus, backlight
-# compensation, exposure_dynamic_framerate). There is no single right exposure:
-# the script measures 40 for a bright backlit day and 400 for evening, and
-# either one is badly wrong in the other condition. Run the script by hand with
-# the matching preset when brightness needs to match the corpus.
-Environment=EXPOSURE_TIME=0
+# Short fixed exposure (10ms) with gain maxed: swipes stay sharp enough for the
+# hand landmarker to keep tracking. The trade is a grainier, darker picture in
+# dim light; auto-exposure stretched to ~31ms and smeared every fast swipe.
+Environment=EXPOSURE_TIME=100 GAIN=255
 ExecStartPre=-%h/Scripts/brioCameraPin.sh
 ExecStart=%h/.local/share/gesturecontrol/venv/bin/python3 %h/gesturecontrol/gestureControl.py
 Restart=on-failure
