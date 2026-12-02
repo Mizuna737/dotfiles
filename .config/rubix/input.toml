@@ -112,7 +112,7 @@ mouse_follows_focus = true
 # the decoration rules say. Press again to release; closing the window clears
 # it. Border rules can match `effects_locked = true` to mark locked windows.
 "Super+Alt+o" = "ToggleEffectsLock"
-"Super+Alt+l" = "ToggleLearn"
+"Super+Alt+l" = { Spawn = "~/Scripts/findOrLaunch.sh local.rubixInput ~/Projects/rubix/target/release/rubixInput" }
 # Screenshots (wlr-screencopy -> grim), on the Scimitar's S1 button via keyd.
 # keyd (mouse.conf) emits these chords at the evdev level regardless of WM:
 #   S1 tap        -> Super+Ctrl+F1        (was `flameshot gui`)
