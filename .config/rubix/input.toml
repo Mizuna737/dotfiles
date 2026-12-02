@@ -152,8 +152,8 @@ mouse_follows_focus = true
 # dead or unresponsive window (a frozen client, or one whose server is gone)
 # that would otherwise sit on screen forever.
 "Super+Escape" = "RemoveWindow"
-# The Razer Tartarus keypad lives in tartarus.toml -- 72 binds is enough to
-# want its own file. Rubix merges every *.toml here, so the split is cosmetic.
+# The Razer Tartarus keypad lives in tartarusDevice.toml. Rubix merges every
+# *.toml here, so the split is cosmetic.
 
 # Exit the compositor. On the TTY backend this is the only in-session quit (winit
 # also closes on the host window's close button). Ctrl+Alt+Fn switches VTs.

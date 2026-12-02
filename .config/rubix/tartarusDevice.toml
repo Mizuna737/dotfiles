@@ -1,18 +1,11 @@
-# Razer Tartarus Pro (1532:0244) as Rubix sees it with keyd STOPPED.
+# Razer Tartarus Pro (1532:0244): every keypad binding lives here.
 #
-# Port of .config/keyd/Razer.conf. The chord binds in tartarus.toml stay as they
-# are: while keyd runs, Rubix only sees keyd's virtual keyboard, this device is
-# never identified, nothing below matches, and keyd's Super+Ctrl+KEY chords hit
-# those binds. With keyd stopped the real device appears, the gestures below
-# consume its keys, and nothing emits the chords any more. Never both.
-#
-# Same actions as the chords, one gesture each:
-#   KEY:Tap                  was Super+Control+KEY
-#   KEY:LongTap              was Super+Control+Alt+KEY
-#   Shift+KEY:Tap            was Super+Control+Shift+KEY      (T21 thumb held)
-#   Shift+KEY:LongTap        was Super+Control+Alt+Shift+KEY
-# The right-hand sides are copies of tartarus.toml's. Once keyd is gone for good,
-# delete the Super+Control chords there and keep this file as the only copy.
+# Ported from keyd's Razer.conf, which turned each key into a Super+Control
+# chord. Here each key gets gestures directly instead:
+#   KEY:Tap                  short press
+#   KEY:LongTap              held past long_tap_ms
+#   Shift+KEY:...            the same with the T21 thumb key held
+#   KEY:Hold@N               held at N% depth or deeper for hold_ms (analog)
 #
 # Differences from keyd: a long tap fires on release (keyd fired it when the
 # 220ms timer ran out, while the key was still down). Thresholds below.
@@ -35,7 +28,7 @@ capslock = "f20"
 [keybinds.device."1532:0244"]
 "MiddleClick" = { EmitKey = "enter" }
 
-# T11, unbound on purpose (see tartarus.toml). A long press does the same.
+# T11, unbound on purpose. A long press does the same.
 "f20:Tap" = "NoOp"
 
 # T16 hold was never bound (Super+Ctrl+Alt+F13): keep a long press from
@@ -107,7 +100,6 @@ capslock = "f20"
 "a:Tap" = ["StackPrev", "FocusWindowLeft"]
 "a:Hold@95" = "MoveFocusedWindowLeft"
 "Shift+a:Tap" = "MoveActiveColumnLeft"
-"Shift+a:Hold@95" = "SwapGroupLeft"
 
 # T13 s
 "s:Tap" = "FocusWindowDown"
@@ -163,3 +155,4 @@ capslock = "f20"
 "left:LongTap" = "SwapGroupLeft"
 "right:Tap" = "MoveActiveColumnRight"
 "right:LongTap" = "SwapGroupRight"
+"Shift+a:Hold@97" = "SwapGroupLeft"
