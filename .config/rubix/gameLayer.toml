@@ -1,0 +1,61 @@
+# Game mode as a layer, replacing keyd's gameMode toggle (mouse.conf [gameMode]).
+#
+# On while any window is fullscreen, or toggled by hand: the mouse's `=` button
+# or a long press of Caps Lock. Passthrough: every default binding, gesture and
+# modifier role is switched off, so the game gets the raw keys. Only what is
+# listed here still works. Typing keys (keyboardTyping.toml: home-row mods, letter
+# overloads, number-row F keys) are switched off the same way, so letters stay
+# plain. Remaps are not blocked by passthrough, which is how the side buttons
+# become F13..F23 for the game.
+#
+# Priority 20 puts it above layerTest.toml's fsTest layer (10): a passthrough
+# layer hides everything below it, so with the test layer outranking this one
+# the toggles below would stop working in fullscreen.
+#
+# Caveat while keyd runs: Rubix sees only keyd's virtual keyboard, whose Tartarus
+# chords are ordinary Super chords, so this layer turns them off in fullscreen
+# too (except the hatches below). Set passthrough = false to keep them.
+[layer.game]
+priority = 20
+passthrough = true
+when = [ { fullscreen = true } ]
+
+# keyd's [gameMode]: 1..0 and - become F13..F23 on the mouse.
+[layer.game.remap.device."1b1c:2b00"]
+"1" = "f13"
+"2" = "f14"
+"3" = "f15"
+"4" = "f16"
+"5" = "f17"
+"6" = "f18"
+"7" = "f19"
+"8" = "f20"
+"9" = "f21"
+"0" = "f22"
+"minus" = "f23"
+
+# The Tartarus is a game keypad too: its left Shift position (T16) stays Shift
+# (the default table turns it into F13 for the chords).
+[layer.game.remap.device."1532:0244"]
+leftshift = "leftshift"
+
+[layer.game.keybinds.device."1b1c:2b00"]
+"equal:Tap" = { ToggleLayer = "game" }
+
+[layer.game.keybinds]
+# Caps Lock, as in corsairDevices.toml.
+"f24:Tap" = { EmitKey = "grave" }
+"Shift+f24:Tap" = { EmitKey = "grave" }
+"f24:LongTap" = { ToggleLayer = "game" }
+# Ways out and back: leave fullscreen, find the window, switch, close a hung one.
+"Super+f" = "FocusFullscreen"
+"Super+Shift+f" = "ToggleFullscreen"
+"Super+space" = "ToggleMap"
+"Super+Tab" = "MapCycle"
+"Super+Shift+Tab" = "MapCycleBack"
+"Super+Escape" = "RemoveWindow"
+# Volume stays on the keyboard.
+"XF86AudioRaiseVolume" = { Spawn = "pactl set-sink-volume @DEFAULT_SINK@ +1%" }
+"XF86AudioLowerVolume" = { Spawn = "pactl set-sink-volume @DEFAULT_SINK@ -1%" }
+"XF86AudioMute" = { Spawn = "pactl set-sink-mute @DEFAULT_SINK@ toggle" }
+"XF86AudioMicMute" = { Spawn = "pactl set-source-mute @DEFAULT_SOURCE@ toggle" }

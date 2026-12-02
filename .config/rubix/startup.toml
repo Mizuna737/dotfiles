@@ -12,3 +12,8 @@ startup = [
   "systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start rubix-session.target",
   "bash ~/.config/dashboard/dashboardLaunch.sh",
 ]
+
+[lock]
+# The login and lock screen. A boot-locked session (greetd autologin) runs it
+# before anything else is shown; logging in there unlocks the session.
+command = "/usr/local/bin/rubixLogin"

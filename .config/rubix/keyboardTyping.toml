@@ -1,0 +1,85 @@
+# keyd's keyboard.conf overloads, as Rubix typing keys (see [typing] in
+# config/default/input.toml). Only for the two real keyboards, so they apply
+# when keyd is STOPPED: with keyd running Rubix sees only keyd's virtual
+# keyboard, neither table below matches it, and keyd does its own overloads.
+# Never both, or every key would be handled twice.
+#
+# keyd's overloadi timings carry over: home row hold after 150ms (f and j
+# 200ms), idle bypass 100ms (a key typed within 100ms of another types at
+# once). Letter and number overloads: alternate after 200ms, idle bypass
+# 150ms. Differences from keyd:
+#  * holding a home-row key also becomes the modifier when another key is
+#    pressed AND released meanwhile (permissive hold); keyd only timed out.
+#  * the alternate is sent when the 200ms are up, as keyd's timeout did.
+#  * 0 is F10 (keyd's `0 = ... f0` was a typo for it).
+# The game layer (gameLayer.toml) is passthrough, which switches every table
+# here off while it is active, so games get raw keys.
+
+[typing]
+tapping_term_ms = 150
+long_ms = 200
+streak_ms = 100
+
+[typing.device."3554:fa09"]
+# Home-row modifiers
+a = { hold = "Shift" }
+s = { hold = "Ctrl" }
+d = { hold = "Super" }
+f = { hold = "Alt", tapping_term_ms = 200 }
+semicolon = { hold = "Shift" }
+l = { hold = "Ctrl" }
+k = { hold = "Super" }
+j = { hold = "Alt", tapping_term_ms = 200 }
+# Letters: long press sends another key
+e = { long = "esc", streak_ms = 150 }
+x = { long = "Control+x", streak_ms = 150 }
+c = { long = "Control+c", streak_ms = 150 }
+v = { long = "Control+v", streak_ms = 150 }
+esc = { long = "Super+esc", streak_ms = 150 }
+# Number row, minus, equal: F1..F12; page keys: Home, End
+"1" = { long = "f1", streak_ms = 150 }
+"2" = { long = "f2", streak_ms = 150 }
+"3" = { long = "f3", streak_ms = 150 }
+"4" = { long = "f4", streak_ms = 150 }
+"5" = { long = "f5", streak_ms = 150 }
+"6" = { long = "f6", streak_ms = 150 }
+"7" = { long = "f7", streak_ms = 150 }
+"8" = { long = "f8", streak_ms = 150 }
+"9" = { long = "f9", streak_ms = 150 }
+"0" = { long = "f10", streak_ms = 150 }
+minus = { long = "f11", streak_ms = 150 }
+equal = { long = "f12", streak_ms = 150 }
+pageup = { long = "home", streak_ms = 150 }
+pagedown = { long = "end", streak_ms = 150 }
+
+[typing.device."1b1c:1b3e"]
+# Home-row modifiers
+a = { hold = "Shift" }
+s = { hold = "Ctrl" }
+d = { hold = "Super" }
+f = { hold = "Alt", tapping_term_ms = 200 }
+semicolon = { hold = "Shift" }
+l = { hold = "Ctrl" }
+k = { hold = "Super" }
+j = { hold = "Alt", tapping_term_ms = 200 }
+# Letters: long press sends another key
+e = { long = "esc", streak_ms = 150 }
+x = { long = "Control+x", streak_ms = 150 }
+c = { long = "Control+c", streak_ms = 150 }
+v = { long = "Control+v", streak_ms = 150 }
+esc = { long = "Super+esc", streak_ms = 150 }
+# Number row, minus, equal: F1..F12; page keys: Home, End
+"1" = { long = "f1", streak_ms = 150 }
+"2" = { long = "f2", streak_ms = 150 }
+"3" = { long = "f3", streak_ms = 150 }
+"4" = { long = "f4", streak_ms = 150 }
+"5" = { long = "f5", streak_ms = 150 }
+"6" = { long = "f6", streak_ms = 150 }
+"7" = { long = "f7", streak_ms = 150 }
+"8" = { long = "f8", streak_ms = 150 }
+"9" = { long = "f9", streak_ms = 150 }
+"0" = { long = "f10", streak_ms = 150 }
+minus = { long = "f11", streak_ms = 150 }
+equal = { long = "f12", streak_ms = 150 }
+pageup = { long = "home", streak_ms = 150 }
+pagedown = { long = "end", streak_ms = 150 }
