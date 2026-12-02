@@ -1,0 +1,76 @@
+# The Corsair side-button mouse (1b1c:2b00) and the two keyboards (Compx
+# 3554:fa09, Corsair 1b1c:1b3e) as Rubix sees them with keyd STOPPED.
+#
+# Port of .config/keyd/mouse.conf and the capslock line of keyboard.conf. While
+# keyd runs, Rubix only sees keyd's virtual keyboard, none of these tables
+# match, and keyd's chords hit the binds in input.toml. With keyd stopped the
+# real devices appear and these take over; nothing emits the old chords then.
+#
+# The home-row mods, letter overloads, number-row F keys and page-key overloads
+# of keyboard.conf are typing keys: see keyboardTyping.toml.
+
+# --------------------------------------------------------------- mouse
+# Side buttons are keys 1 2 3 4 5 6 7 8 9 0 - = on the mouse.
+#
+# keyd: tap < 200ms = Super+Ctrl+Fn, longer = Super+Fn. Nothing is bound on
+# Super+Fn, and only F1/F5 have Super+Ctrl chords, so the rest are consumed by
+# a NoOp (a bare side button must not type its digit) until they get a job.
+[gestures.device."1b1c:2b00"]
+long_tap_ms = 200
+
+# Hold = a virtual modifier for the next input, tap = the action. Buttons 1 and
+# 5 were keyd's overload(f13Layer) and overload(meta). Button 5 also holds a
+# real Super at the seat while it is down and other input arrives, so Super
+# chords (Super+Return, Super+Control+Return, Super+scroll...) work from it too.
+[modifiers.device."1b1c:2b00"]
+"1" = "M1"
+"5" = { name = "M5", also = "Super" }
+
+[keybinds.device."1b1c:2b00"]
+# Button 1: region screenshot (was Super+Control+F1), with Shift the whole
+# output to the clipboard (was Super+Control+Shift+F1).
+"1:Tap" = { Spawn = 'geom=$(slurp) || exit 0; grim -g "$geom" - | satty --filename - --output-filename ~/Pictures/screenshots/satty-$(date +%Y%m%d-%H%M%S).png --early-exit --copy-command wl-copy' }
+"Shift+1:Tap" = { Spawn = 'grim - | wl-copy --type image/png' }
+# Button 5: stack the group (was Super+Control+F5); with Shift, the temporary
+# monitor-size stack (was Super+Control+Shift+F5).
+"5:Tap" = "ToggleStack"
+"Shift+5:Tap" = "ToggleMaximize"
+# Unassigned (keyd sent Super+Control+F2.. which nothing binds).
+"2:Tap" = "NoOp"
+"3:Tap" = "NoOp"
+"4:Tap" = "NoOp"
+"6:Tap" = "NoOp"
+"7:Tap" = "NoOp"
+"8:Tap" = "NoOp"
+"9:Tap" = "NoOp"
+"0:Tap" = "NoOp"
+"minus:Tap" = "NoOp"
+# keyd's toggle(gameMode). The game layer (gameLayer.toml) also comes on by
+# itself while a window is fullscreen; this is the manual override either way.
+"equal:Tap" = { ToggleLayer = "game" }
+
+# ------------------------------------------------------------ keyboards
+# keyd: capslock = timeout(grave, 150, toggle(gameMode)): tap types a backtick,
+# a press past 150ms toggles the game layer. Caps Lock itself must never reach
+# XKB (it would latch the lock state), so the key becomes F24 before anything
+# else sees it and the gestures below own F24. The same entries live in the game
+# layer, which skips this table.
+[remap.device."3554:fa09"]
+capslock = "f24"
+
+[remap.device."1b1c:1b3e"]
+capslock = "f24"
+
+[gestures.key."f24"]
+long_tap_ms = 150
+
+[keybinds]
+# keyd's f13Layer: hold button 1 and press f for the whole-output screenshot
+# (was Super+Control+Shift+F1). Any keyboard works: the hold is a virtual modifier.
+"M1+f" = { Spawn = 'grim - | wl-copy --type image/png' }
+# keyd's keyboard.conf [meta+control] enter = Super+Control+F5. Raw chord now.
+"Super+Control+Return" = "ToggleStack"
+
+"f24:Tap" = { EmitKey = "grave" }
+"Shift+f24:Tap" = { EmitKey = "grave" }
+"f24:LongTap" = { ToggleLayer = "game" }

@@ -1,0 +1,165 @@
+# Razer Tartarus Pro (1532:0244) as Rubix sees it with keyd STOPPED.
+#
+# Port of .config/keyd/Razer.conf. The chord binds in tartarus.toml stay as they
+# are: while keyd runs, Rubix only sees keyd's virtual keyboard, this device is
+# never identified, nothing below matches, and keyd's Super+Ctrl+KEY chords hit
+# those binds. With keyd stopped the real device appears, the gestures below
+# consume its keys, and nothing emits the chords any more. Never both.
+#
+# Same actions as the chords, one gesture each:
+#   KEY:Tap                  was Super+Control+KEY
+#   KEY:LongTap              was Super+Control+Alt+KEY
+#   Shift+KEY:Tap            was Super+Control+Shift+KEY      (T21 thumb held)
+#   Shift+KEY:LongTap        was Super+Control+Alt+Shift+KEY
+# The right-hand sides are copies of tartarus.toml's. Once keyd is gone for good,
+# delete the Super+Control chords there and keep this file as the only copy.
+#
+# Differences from keyd: a long tap fires on release (keyd fired it when the
+# 220ms timer ran out, while the key was still down). Thresholds below.
+
+[gestures.device."1532:0244"]
+long_tap_ms = 220
+
+# The thumb key T21 is physically leftalt and acts as Shift; the real left Shift
+# (T16) becomes F13 so the two are different keys by the time gestures look at
+# them (keyd did the same: a bare Shift cannot end a chord). T11 capslock is
+# unbound, but a raw Caps Lock would still toggle the lock state, so it becomes
+# F20 and a NoOp below consumes it.
+[remap.device."1532:0244"]
+leftalt = "leftshift"
+leftshift = "f13"
+capslock = "f20"
+
+# The scroll wheel's click was keyd's `middlemouse = enter`. Remap does not
+# touch pointer buttons, so this is a click binding that types Enter.
+[keybinds.device."1532:0244"]
+"MiddleClick" = { EmitKey = "enter" }
+
+# T11, unbound on purpose (see tartarus.toml). A long press does the same.
+"f20:Tap" = "NoOp"
+
+# T16 hold was never bound (Super+Ctrl+Alt+F13): keep a long press from
+# counting as a tap and flagging a wearable misfire.
+"f13:LongTap" = "NoOp"
+"Shift+f13:LongTap" = "NoOp"
+
+# T1 1
+"1:Tap" = {Spawn = "/home/max/Scripts/findOrLaunch.sh kitty kitty --override confirm_os_window_close=0 -e tmux new-session -A -s kitty"}
+"1:LongTap" = { Spawn = 'kitty --override confirm_os_window_close=0 -e tmux new-session' }
+"Shift+1:Tap" = { Spawn = 'notify-send -a Tartarus "T1 mod tap" "was: view workspace 1 — Rubix has no tags/workspaces"' }
+"Shift+1:LongTap" = { Spawn = 'notify-send -a Tartarus "T1 mod hold" "was: view workspace 1 exclusive — Rubix has no tags/workspaces"' }
+
+# T2 2
+"2:Tap" = { Spawn = '/home/max/Scripts/findOrLaunch.sh zen zen-browser' }
+"2:LongTap" = {Spawn = "zen-browser"}
+"Shift+2:Tap" = {Spawn = "notify-send -a Tartarus \"T2 mod tap\" \"was: view workspace 2 — Rubix has no tags/workspaces\""}
+"Shift+2:LongTap" = { Spawn = 'notify-send -a Tartarus "T2 mod hold" "was: view workspace 2 exclusive — Rubix has no tags/workspaces"' }
+
+# T3 3
+"3:Tap" = { Spawn = '/home/max/Scripts/findOrLaunch.sh neovim kitty --class neovim --override confirm_os_window_close=0 -e tmux new-session -A -s code -n NeoVim nvim' }
+"3:LongTap" = { Spawn = 'kitty --class neovim --override confirm_os_window_close=0 -e tmux new-session -n NeoVim nvim' }
+"Shift+3:Tap" = { Spawn = 'notify-send -a Tartarus "T3 mod tap" "was: view workspace 3 — Rubix has no tags/workspaces"' }
+"Shift+3:LongTap" = { Spawn = 'notify-send -a Tartarus "T3 mod hold" "was: view workspace 3 exclusive — Rubix has no tags/workspaces"' }
+
+# T4 4
+"4:Tap" = { Spawn = '/home/max/Scripts/findOrLaunch.sh yazi kitty --class yazi --override confirm_os_window_close=0 -e tmux new-session -A -s files -n Yazi yazi' }
+"4:LongTap" = { Spawn = 'kitty --class yazi --override confirm_os_window_close=0 -e tmux new-session -n Yazi yazi' }
+"Shift+4:Tap" = { Spawn = 'notify-send -a Tartarus "T4 mod tap" "was: view workspace 4 — Rubix has no tags/workspaces"' }
+"Shift+4:LongTap" = { Spawn = 'notify-send -a Tartarus "T4 mod hold" "was: view workspace 4 exclusive — Rubix has no tags/workspaces"' }
+
+# T5 5
+"5:Tap" = { Spawn = '/home/max/Scripts/findOrLaunch.sh teams-for-linux /opt/teams-for-linux/teams-for-linux --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer' }
+"5:LongTap" = { Spawn = '/opt/teams-for-linux/teams-for-linux --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer' }
+"Shift+5:Tap" = { Spawn = 'notify-send -a Tartarus "T5 mod tap" "was: view workspace 5 — Rubix has no tags/workspaces"' }
+"Shift+5:LongTap" = { Spawn = 'notify-send -a Tartarus "T5 mod hold" "was: view workspace 5 exclusive — Rubix has no tags/workspaces"' }
+
+# T6 tab
+"tab:Tap" = { Spawn = "rofi -show window" }
+"tab:LongTap" = { Spawn = 'notify-send -a Tartarus "Tab hold" "was: stack related windows — Rubix has no window stacking"' }
+"Shift+tab:Tap" = { Spawn = 'notify-send -a Tartarus "Tab tap" "was: stack all windows on tag — Rubix has no window stacking"' }
+"Shift+tab:LongTap" = { Spawn = 'notify-send -a Tartarus "Tab mod hold" "was: stack all windows globally — Rubix has no window stacking"' }
+
+# T7 q
+"q:Tap" = "RotateColumnsLeft"
+"q:LongTap" = "MoveToNewColumnLeft"
+"Shift+q:Tap" = "RotateActiveGroupsLeft"
+"Shift+q:LongTap" = { Spawn = 'notify-send -a Tartarus "Q mod hold" "was: previous tag, empty ones included — the column ring has no populated/empty distinction to skip"' }
+
+# T8 w
+"w:Tap" = "FocusWindowUp"
+"w:Hold@95" = "MoveFocusedWindowUp"
+"Shift+w:Tap" = "ScrollColumnUp"
+"Shift+w:Hold@95" = "SwapGroupUp"
+
+# T9 e
+"e:Tap" = "RotateColumnsRight"
+"e:LongTap" = "MoveToNewColumnRight"
+"Shift+e:Tap" = "RotateActiveGroupsRight"
+"Shift+e:LongTap" = { Spawn = 'notify-send -a Tartarus "E hold" "was: cycle layout right — Rubix has no layout ring, only FlipSplitDirection (Super+r)"' }
+
+# T10 r
+"r:Tap" = { Spawn = 'notify-send -a Tartarus "R tap" "was: unstack all — Rubix has no window stacking"' }
+"r:LongTap" = { Spawn = 'notify-send -a Tartarus "R hold" "was: keybind cheatsheet — Rubix has no hotkeys popup"' }
+"Shift+r:Tap" = { Spawn = 'notify-send -a Tartarus "R mod tap" "(unassigned)"' }
+"Shift+r:LongTap" = { Spawn = 'notify-send -a Tartarus "R mod hold" "(unassigned)"' }
+
+# T12 a
+"a:Tap" = ["StackPrev", "FocusWindowLeft"]
+"a:Hold@95" = "MoveFocusedWindowLeft"
+"Shift+a:Tap" = "MoveActiveColumnLeft"
+"Shift+a:Hold@95" = "SwapGroupLeft"
+
+# T13 s
+"s:Tap" = "FocusWindowDown"
+"s:Hold@95" = "MoveFocusedWindowDown"
+"Shift+s:Tap" = "ScrollColumnDown"
+"Shift+s:Hold@95" = "SwapGroupDown"
+
+# T14 d
+"d:Tap" = ["StackNext", "FocusWindowRight"]
+"d:Hold@95" = "MoveFocusedWindowRight"
+"Shift+d:Tap" = "MoveActiveColumnRight"
+"Shift+d:Hold@95" = "SwapGroupRight"
+
+# T15 f
+"f:Tap" = { Spawn = 'curl -s -X POST http://localhost:9876/toggle/sink' }
+"f:LongTap" = { Spawn = 'curl -s -X POST http://localhost:9876/toggle/vpn' }
+"Shift+f:Tap" = { Spawn = "pactl set-source-mute @DEFAULT_SOURCE@ toggle" }
+"Shift+f:LongTap" = { Spawn = 'notify-send -a Tartarus "F mod hold" "was: push-to-talk mic — Rubix keybinds have no key-release event"' }
+
+# T16 f13
+"f13:Tap" = { Spawn = '/home/max/.local/share/gesturecontrol/venv/bin/python3 /home/max/gesturecontrol/tests/flagWearable.py' }
+"Shift+f13:Tap" = { Spawn = '/home/max/.local/share/gesturecontrol/venv/bin/python3 /home/max/gesturecontrol/tests/flagWearable.py --label aroundNeck' }
+
+# T17 z
+"z:Tap" = { Spawn = '/home/max/Scripts/findOrLaunch.sh vesktop vesktop' }
+"z:LongTap" = { Spawn = 'notify-send -a Tartarus "Z hold" "(unassigned)"' }
+"Shift+z:Tap" = { Spawn = 'notify-send -a Tartarus "Z mod tap" "(unassigned)"' }
+"Shift+z:LongTap" = { Spawn = 'notify-send -a Tartarus "Z mod hold" "(unassigned)"' }
+
+# T18 x
+"x:Tap" = { Spawn = '/home/max/Scripts/tartarusTmux.sh "kill-pane"' }
+"x:LongTap" = "MoveToNewGroupDown"
+"Shift+x:Tap" = { Spawn = 'notify-send -a Tartarus "X mod tap" "(unassigned)"' }
+"Shift+x:LongTap" = "MoveToNewGroupUp"
+
+# T19 c
+"c:Tap" = { Spawn = 'if systemctl --user is-active -q gestureControl; then systemctl --user stop gestureControl; notify-send -a gestureControl gestureControl stopped; else systemctl --user start gestureControl; notify-send -a gestureControl gestureControl started; fi' }
+"c:LongTap" = { Spawn = 'notify-send -a Tartarus "C hold" "(unassigned)"' }
+"Shift+c:Tap" = { Spawn = 'notify-send -a Tartarus "C mod tap" "(unassigned)"' }
+"Shift+c:LongTap" = { Spawn = 'notify-send -a Tartarus "C mod hold" "(unassigned)"' }
+
+# T20 space
+"space:Tap" = { Spawn = 'bash /home/max/Scripts/captureTask.sh' }
+"space:LongTap" = { Spawn = 'bash /home/max/Scripts/fileTasks.sh' }
+"Shift+space:LongTap" = { Spawn = 'notify-send -a Tartarus "Space mod hold" "(unassigned)"' }
+
+# Thumbstick (arrow keys)
+"up:Tap" = "ScrollColumnUp"
+"up:LongTap" = "SwapGroupUp"
+"down:Tap" = "ScrollColumnDown"
+"down:LongTap" = "SwapGroupDown"
+"left:Tap" = "MoveActiveColumnLeft"
+"left:LongTap" = "SwapGroupLeft"
+"right:Tap" = "MoveActiveColumnRight"
+"right:LongTap" = "SwapGroupRight"

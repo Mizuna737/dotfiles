@@ -1,0 +1,15 @@
+[Unit]
+Description=Razer Tartarus Pro analog daemon (tartarusControl)
+# Start with the Rubix session: with lingering, default.target comes up before
+# logind grants the seat user its uaccess ACL on /dev/uinput.
+PartOf=rubix-session.target
+After=rubix-session.target
+
+[Service]
+ExecStart=%h/.local/bin/tartarusControl
+ExecStopPost=-%h/.local/bin/tartarusControl --restore
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=rubix-session.target
