@@ -12,11 +12,13 @@
 #   printf '{"type":"set_wallpaper","path":"/path/img.avif","output":null}\n' | \
 #     socat - UNIX-CONNECT:"$XDG_RUNTIME_DIR/rubix.sock"
 [wallpaper]
-# A directory rather than a file: slideshow over every image in it, sorted,
+# A directory rather than a file: slideshow over every image in it, shuffled,
 # `interval_seconds` each. The next image is decoded on a worker thread ahead
 # of the swap, so the change itself costs nothing.
 path = "~/wallpapers-hdr"
 interval_seconds = 180
+# A new random order on every start and config reload.
+shuffle = true
 mode = "Stretch"
 
 # Overall wallpaper brightness on DP-3.
