@@ -175,7 +175,7 @@
       `@font-face{font-family:"${cfg.font}-wal";src:local("${NERD_SYMBOLS_LOCAL}");` +
       `unicode-range:U+E000-F8FF;}` +
       `body *:not(.google-symbols,gf-load-icon-font,mat-icon,.google-material-icons,` +
-      `.material-icons,[class*="icon"],[class*="Symbol"],` +
+      `.material-icons,[class*="icon" i],[class*="symbol" i],` +
       `[aria-hidden="true"],[data-icon-name],i)` +
       `{font-family:"${cfg.font}-wal"!important;}`;
   }
