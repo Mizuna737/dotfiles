@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the system update headless, driven from the Rubix bar
+
+[Service]
+# oneshot: the unit stays activating for the whole run, so a second start waits instead of racing.
+Type=oneshot
+# Stop (SIGTERM to the whole cgroup) gives the script time to record the interrupted run.
+TimeoutStopSec=60
+ExecStart=%h/Scripts/updateSystem.sh --headless
+# 75: another run already holds the lock; starting during a run is a no-op, not a failure.
+SuccessExitStatus=75

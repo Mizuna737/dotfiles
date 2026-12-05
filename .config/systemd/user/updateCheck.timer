@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for system updates hourly
+PartOf=rubix-session.target
+
+[Timer]
+OnStartupSec=2min
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=rubix-session.target

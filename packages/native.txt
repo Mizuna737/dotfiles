@@ -4,7 +4,6 @@ amd-ucode
 android-tools
 apache
 arandr
-aspnet-runtime-9.0
 audacity
 autorandr
 awesome
@@ -20,6 +19,7 @@ bluez-utils
 bottom
 caddy
 certbot
+chromium
 copyq
 ctags
 cuda
@@ -40,6 +40,7 @@ easyeffects
 efibootmgr
 electron42
 ethtool
+evtest
 expac
 fd
 feh
@@ -55,10 +56,13 @@ github-cli
 gnome-disk-utility
 gopass
 gparted
+greetd
+greetd-regreet
 grub
 grub-btrfs
 gst-plugin-pipewire
 gst-plugins-ugly
+gtk4-layer-shell
 gvfs
 hdf5
 imv
@@ -73,6 +77,7 @@ kvantum
 kvantum-qt5
 libaec
 libfabric
+libinput-tools
 libreoffice-fresh
 libva-nvidia-driver
 libva-utils
@@ -117,6 +122,7 @@ openssh
 openucx
 pacman-contrib
 pavucontrol
+perf
 pianobar
 picom
 pipewire
@@ -140,7 +146,6 @@ python-tomlkit
 qalculate-gtk
 qbittorrent
 qemu-full
-qemu-guest-agent
 qt5ct
 qt6ct
 qutebrowser
@@ -167,6 +172,7 @@ strace
 stress
 swaybg
 swayidle
+swaylock
 sysstat
 system-config-printer
 tailscale
@@ -177,9 +183,11 @@ traceroute
 tree
 ttf-fira-code
 ttf-firacode-nerd
+ttf-jetbrains-mono-nerd
 ttf-liberation
 ttf-nerd-fonts-symbols-common
 typst
+udiskie
 ueberzug
 ufw
 unclutter

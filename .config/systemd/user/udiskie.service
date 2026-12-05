@@ -1,0 +1,11 @@
+[Unit]
+Description=udiskie removable-drive automounter (Rubix session)
+PartOf=rubix-session.target
+After=rubix-session.target
+
+[Service]
+ExecStart=/usr/bin/udiskie --automount --notify --smart-tray --appindicator --menu flat --menu-update-workaround
+Restart=on-failure
+
+[Install]
+WantedBy=rubix-session.target

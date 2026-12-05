@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh the pending system-update list for the Rubix bar
+PartOf=rubix-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/Scripts/updateCheck.py

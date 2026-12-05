@@ -1,5 +1,5 @@
 alacritty-themes
-camset
+aspnet-runtime-9.0
 colorz
 curseforge
 downgrade
@@ -10,7 +10,6 @@ hdr-image-viewer-git
 hhpc-git
 hytale-launcher-bin
 libdeep_filter_ladspa-bin
-microsoft-edge-stable-bin
 minecraft-launcher
 minigalaxy
 mpvpaper
@@ -23,7 +22,6 @@ opencode-bin
 opendeck-git
 outlook-for-linux-bin
 owntone-server
-owntone-server-debug
 paru
 proton-ge-custom-bin
 protontricks-git
@@ -34,7 +32,6 @@ python-pywal
 rar
 resticprofile
 rimpy-bin
-rofi-autorandr
 satty-git
 simplescreenrecorder
 smem
@@ -42,7 +39,6 @@ snapcast
 steamcmd
 sunshine-bin
 teams-for-linux-bin
-teamviewer
 todoist-appimage
 upd8all
 uxplay

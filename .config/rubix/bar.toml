@@ -24,7 +24,7 @@ font_size = 14
 # edges run start/center/end left to right; vertical edges run them top to
 # bottom.
 [bar.modules.top]
-start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain"]
+start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain", "custom.updates"]
 center = ["minimap"]
 end = [
   "network",
@@ -81,11 +81,21 @@ exec = "python3 ~/Scripts/waStatus.py"
 
 [bar.custom.vram_arbiter]
 exec = "python3 ~/Projects/dotfiles-tools/Scripts/vramArbiterBar.py"
+classes = { error = "#f38ba8" }
 
 [bar.custom.wear_retrain]
 exec = "python3 ~/Projects/dotfiles-tools/Scripts/wearRetrainBar.py"
 on_click = "setsid -f ~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/tests/retrainWearable.py train"
 on_click_right = "setsid -f ~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/tests/retrainWearable.py promote"
+
+# System updates: hidden when current. Left-click re-checks for updates; the right-click
+# menu runs the update headless (updateRun.service) and handles failures, scan flags,
+# service restarts and reboot.
+[bar.custom.updates]
+exec = "python3 ~/Projects/dotfiles-tools/Scripts/updateBar.py"
+on_click = "systemctl --user start updateCheck.service"
+level_bar = true
+classes = { available = "#89b4fa", running = "#74c7ec", failed = "#f38ba8", reboot = "#f9e2af", scan = "#fab387", restart = "#f9e2af", stale = "#6c7086" }
 
 [bar.network]
 level_bar_nits = 600
