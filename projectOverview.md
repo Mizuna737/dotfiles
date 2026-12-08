@@ -28,7 +28,7 @@ The dotfiles system is split across 7 repos:
 | [dashboard](https://github.com/Mizuna737/dashboard) | `~/Projects/dashboard/` | Dashboard server, UIs; `~/.config/dashboard/` symlinks here |
 | [bgremove](https://github.com/Mizuna737/bgremove) | `~/Projects/bgremove/` | GPU background removal pipeline |
 | [gesturecontrol](https://github.com/Mizuna737/gesturecontrol) | `~/gesturecontrol/` | Hand-tracking engine (AUR-published) |
-| [homeassistant](https://github.com/Mizuna737/homeassistant) | `~/Projects/homeassistant/` | Home Assistant Docker config |
+| [homeassistant](https://github.com/Mizuna737/homeassistant) | Pi `max@192.168.0.8:~/homeassistant` | Home Assistant Docker config (runs on the wallcal Pi; no local copy) |
 | [adguard](https://github.com/Mizuna737/adguard) | `~/Projects/adguard/` | AdGuard Home Docker config |
 
 Personal config for gesturecontrol (triggers.toml, actions.toml) stays in dotfiles at `.config/gesturecontrol/`.
