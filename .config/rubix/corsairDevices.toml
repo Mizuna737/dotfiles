@@ -64,6 +64,14 @@ capslock = "f24"
 [gestures.key."f24"]
 long_tap_ms = 150
 
+# Hold Caps and type a letter for its French/Spanish accent (Caps+n = ñ, add
+# Shift for capitals). The characters are in ~/.config/xkb/symbols/rubixAccents.
+[modifiers]
+"f24" = { name = "Accent", also = "AltGr" }
+
+[keyboard]
+layout = "rubixAccents"
+
 [keybinds]
 # keyd's f13Layer: hold button 1 and press f for the whole-output screenshot
 # (was Super+Control+Shift+F1). Any keyboard works: the hold is a virtual modifier.

@@ -35,6 +35,7 @@ e = { long = "esc", streak_ms = 150 }
 x = { long = "Control+x", streak_ms = 150 }
 c = { long = "Control+c", streak_ms = 150 }
 v = { long = "Control+v", streak_ms = 150 }
+b = { long = "Super+b", streak_ms = 150 }
 esc = { long = "Super+esc", streak_ms = 150 }
 # Number row, minus, equal: F1..F12; page keys: Home, End
 "1" = { long = "f1", streak_ms = 150 }
@@ -67,6 +68,7 @@ e = { long = "esc", streak_ms = 150 }
 x = { long = "Control+x", streak_ms = 150 }
 c = { long = "Control+c", streak_ms = 150 }
 v = { long = "Control+v", streak_ms = 150 }
+b = { long = "Super+b", streak_ms = 150 }
 esc = { long = "Super+esc", streak_ms = 150 }
 # Number row, minus, equal: F1..F12; page keys: Home, End
 "1" = { long = "f1", streak_ms = 150 }

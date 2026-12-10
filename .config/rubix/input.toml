@@ -113,6 +113,10 @@ mouse_follows_focus = true
 # it. Border rules can match `effects_locked = true` to mark locked windows.
 "Super+Alt+o" = "ToggleEffectsLock"
 "Super+Alt+l" = { Spawn = "~/Scripts/findOrLaunch.sh local.rubixInput ~/Projects/rubix/target/release/rubixInput" }
+# Link chooser (~/Scripts/linkChooser.py): open picks a saved link from Important Links in rofi;
+# save adds the focused browser's current page to that note. Holding b types Super+b (keyboardTyping.toml).
+"Super+b" = { Spawn = "~/Scripts/linkChooser.py open" }
+"Super+Shift+b" = { Spawn = "~/Scripts/linkChooser.py save" }
 # Screenshots (wlr-screencopy -> grim), on the Scimitar's S1 button via keyd.
 # keyd (mouse.conf) emits these chords at the evdev level regardless of WM:
 #   S1 tap        -> Super+Ctrl+F1        (was `flameshot gui`)
