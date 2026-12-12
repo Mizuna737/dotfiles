@@ -28,7 +28,7 @@ The dotfiles system is split across 8 repos:
 | [dashboard](https://github.com/Mizuna737/dashboard) | `~/Projects/dashboard/` | Dashboard server, UIs; `~/.config/dashboard/` symlinks here |
 | [bgremove](https://github.com/Mizuna737/bgremove) | `~/Projects/bgremove/` | GPU background removal pipeline |
 | [gesturecontrol](https://github.com/Mizuna737/gesturecontrol) | `~/gesturecontrol/` | Hand-tracking engine (AUR-published) |
-| [wallCalendar](https://github.com/Mizuna737/wallCalendar) | `~/Projects/wallCalendar/` | Wall calendar + bedroom TV CEC bridge on the wallcal Pi (`/opt/wallcalendar`); `./deploy.sh` |
+| [wallCalendar](https://github.com/Mizuna737/wallCalendar) | Pi `/opt/wallcalendar` (git checkout, runs live); desktop clone `~/Projects/wallCalendar/` | Wall calendar + bedroom TV CEC bridge; own Claude session on the Pi (`piSession.sh`, CLAUDE.md) |
 | [homeassistant](https://github.com/Mizuna737/homeassistant) | Pi `max@192.168.0.8:~/homeassistant` | Home Assistant Docker config (runs on the wallcal Pi; no local copy) |
 | [adguard](https://github.com/Mizuna737/adguard) | `~/Projects/adguard/` | AdGuard Home Docker config |
 
