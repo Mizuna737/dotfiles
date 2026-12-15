@@ -24,7 +24,7 @@ font_size = 14
 # edges run start/center/end left to right; vertical edges run them top to
 # bottom.
 [bar.modules.top]
-start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain", "custom.updates"]
+start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain", "custom.mouse_battery", "custom.updates"]
 center = ["minimap"]
 end = [
   "network",
@@ -87,6 +87,10 @@ classes = { error = "#f38ba8" }
 exec = "python3 ~/Projects/dotfiles-tools/Scripts/wearRetrainBar.py"
 on_click = "setsid -f ~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/tests/retrainWearable.py train"
 on_click_right = "setsid -f ~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/tests/retrainWearable.py promote"
+
+[bar.custom.mouse_battery]
+exec = "python3 ~/Projects/scimitarControl/scimitarBatteryBar.py"
+classes = { low = "#f9e2af", critical = "#f38ba8", charging = "#a6e3a1" }
 
 # System updates: hidden when current. Left-click re-checks for updates; the right-click
 # menu runs the update headless (updateRun.service) and handles failures, scan flags,
