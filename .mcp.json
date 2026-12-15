@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "qwenCode_DISABLED_pendingRepair": {
+    "qwenCode": {
       "type": "stdio",
-      "command": "python3",
+      "command": "/home/max/.local/share/qwenCode/venv/bin/python3",
       "args": [
         "/home/max/Scripts/qwenCodeMcp.py"
       ],
