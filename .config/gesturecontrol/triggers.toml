@@ -6,6 +6,12 @@ fps = 30
 gracePeriodMs = 200
 spreadThreshold = 0.4
 legacyBindings = false
+# Lowest palm-detector score that starts tracking a hand; lower picks a hand up sooner, with more false hands
+handDetectionConfidence = 0.5
+# Lowest hand-presence score that keeps a tracked hand; lower drops it less often, but can linger on a non-hand
+handPresenceConfidence = 0.5
+# Lowest frame-to-frame overlap score that keeps tracking; higher re-runs palm detection more often
+handTrackingConfidence = 0.5
 
 [presence]
 checkHz = 2

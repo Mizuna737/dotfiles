@@ -31,3 +31,11 @@ stepPct = 1
 mode = "flick"
 # Wheel notches closer together than this are ignored, so a fast scroll can't over-rotate.
 wheelCooldownS = 0.3
+
+# Play/pause (mode = "event"): closing an open hand toggles play/pause, once per close; action.cmd takes no placeholders.
+# Scroll one notch (either direction) per close while teaching.
+[[gesture]]
+name = "playPause"
+kind = "continuous"
+mode = "event"
+action = { cmd = ["playerctl", "play-pause"] }
