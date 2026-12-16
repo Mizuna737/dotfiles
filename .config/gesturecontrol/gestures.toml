@@ -1,0 +1,33 @@
+# Teach-mode gesture registry. A gesture is added here, then taught by doing it with the clutch held.
+# kind = "continuous": the hand drives a relative change; action.cmd gets {pct} (|delta|), {sign} (+ or -)
+# and {delta} (signed) substituted per argument. stepPct is the change one wheel tick makes.
+# kind = "discrete": a one-shot command (not wired up yet).
+[[gesture]]
+name = "volume"
+kind = "continuous"
+action = { cmd = ["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "{pct}%{sign}"] }
+stepPct = 2
+
+# Column zoom (mode = "position"): the pinch's offset from where it was when the shape gate opened sets the
+# change in visible columns; speed is irrelevant. state.cmd prints {"value","min","max"} (read at clutch press)
+# so ticks wasted past the ends do not count. Each wheel step is one Rubix visible-column change. Positive = more columns (zoom out),
+# negative = fewer (zoom in); scroll the wheel whichever way feels natural and the model learns it.
+[[gesture]]
+name = "columnZoom"
+kind = "continuous"
+action = { cmd = ["sh", "-c", "n={delta}; a=IncrementVisibleColumns; if [ $n -lt 0 ]; then a=DecrementVisibleColumns; n=$((-n)); fi; for i in $(seq $n); do printf '{{\"type\":\"action\",\"action\":\"%s\"}}\\n' $a; done | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/rubix.sock"] }
+stepPct = 1
+mode = "position"
+state = { cmd = ["python3", "/home/max/gesturecontrol/tools/rubixColumnsState.py"] }
+
+# Column rotation (mode = "flick"): a quick wrist flick is one step in the flick's direction; several flicks in one
+# hold are several steps, and the hand drifting back never fires. Scroll one wheel notch per flick while teaching:
+# positive = RotateColumnsRight, negative = RotateColumnsLeft.
+[[gesture]]
+name = "rotateColumns"
+kind = "continuous"
+action = { cmd = ["sh", "-c", "n={delta}; a=RotateColumnsRight; if [ $n -lt 0 ]; then a=RotateColumnsLeft; n=$((-n)); fi; for i in $(seq $n); do printf '{{\"type\":\"action\",\"action\":\"%s\"}}\\n' $a; done | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/rubix.sock"] }
+stepPct = 1
+mode = "flick"
+# Wheel notches closer together than this are ignored, so a fast scroll can't over-rotate.
+wheelCooldownS = 0.3

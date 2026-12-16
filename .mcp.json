@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "qwenCode": {
+    "subagentRouter": {
       "type": "stdio",
-      "command": "/home/max/.local/share/qwenCode/venv/bin/python3",
+      "command": "/home/max/.local/share/subagentRouter/venv/bin/python3",
       "args": [
-        "/home/max/Scripts/qwenCodeMcp.py"
+        "/home/max/Scripts/subagentRouterMcp.py"
       ],
       "env": {}
     },

@@ -28,8 +28,8 @@
       "Bash(pw-dump*)",
       "Bash(systemctl list-units *)",
       "Bash(systemctl status *)",
-      "mcp__qwenCode__qwen_status",
-      "mcp__qwenCode__qwen_wait",
+      "mcp__subagentRouter__qwen_status",
+      "mcp__subagentRouter__qwen_wait",
       "Bash(cd *)",
       "Bash(git diff *)"
     ],

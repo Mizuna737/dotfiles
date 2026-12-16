@@ -24,7 +24,7 @@ font_size = 14
 # edges run start/center/end left to right; vertical edges run them top to
 # bottom.
 [bar.modules.top]
-start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain", "custom.mouse_battery", "custom.updates"]
+start = ["custom.wa_status", "custom.vram_arbiter", "custom.wear_retrain", "custom.mouse_battery", "custom.gesture_teach", "custom.updates"]
 center = ["minimap"]
 end = [
   "network",
@@ -93,6 +93,11 @@ exec = "python3 ~/Projects/scimitarControl/scimitarBatteryBar.py"
 classes = { low = "#f9e2af", critical = "#f38ba8", charging = "#a6e3a1" }
 
 # System updates: hidden when current. Left-click re-checks for updates; the right-click
+# Teach-mode gesture prompt after a Mouse 6 hold: M9 confirms, M8 opens the picker. Hidden when idle.
+[bar.custom.gesture_teach]
+exec = "~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/tests/teachBar.py"
+classes = { pending = "#f9e2af", held = "#89b4fa", picker = "#cba6f7" }
+
 # menu runs the update headless (updateRun.service) and handles failures, scan flags,
 # service restarts and reboot.
 [bar.custom.updates]

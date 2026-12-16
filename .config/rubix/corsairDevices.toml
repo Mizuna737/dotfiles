@@ -25,6 +25,9 @@ long_tap_ms = 200
 [modifiers.device."1b1c:2b00"]
 "1" = "M1"
 "5" = { name = "M5", also = "Super" }
+# Button 6 is the gesture clutch: hold it while gesturing. gestureControl hears
+# it go down and up, and its scroll ticks, over the Rubix event stream.
+"6" = "M6"
 
 [keybinds.device."1b1c:2b00"]
 # Button 1: region screenshot (was Super+Control+F1), with Shift the whole
@@ -47,6 +50,12 @@ long_tap_ms = 200
 "minus:Tap" = "NoOp"
 # keyd's toggle(gameMode). The game layer (gameLayer.toml) also comes on by
 # itself while a window is fullscreen; this is the manual override either way.
+# Scrolling with button 6 held teaches gestureControl a continuous gesture; the
+# window under the pointer does not scroll.
+"M6+ScrollUp" = "NoOp"
+"M6+ScrollDown" = "NoOp"
+# Right click with button 6 held vetoes gestureControl's last model step (a false fire).
+"M6+RightClick" = "NoOp"
 "equal:Tap" = { ToggleLayer = "game" }
 
 # ------------------------------------------------------------ keyboards

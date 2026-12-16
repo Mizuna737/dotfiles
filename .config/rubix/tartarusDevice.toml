@@ -136,7 +136,8 @@ capslock = "f20"
 "Shift+x:LongTap" = "MoveToNewGroupUp"
 
 # T19 c
-"c:Tap" = { Spawn = 'if systemctl --user is-active -q gestureControl; then systemctl --user stop gestureControl; notify-send -a gestureControl gestureControl stopped; else systemctl --user start gestureControl; notify-send -a gestureControl gestureControl started; fi' }
+# Pauses gesture detection and firing (teaching with button 6 + scroll still works); the bar shows the paused state.
+"c:Tap" = { Spawn = '~/.local/share/gesturecontrol/venv/bin/python3 ~/gesturecontrol/gestureTeachCtl.py pause toggle' }
 "c:LongTap" = { Spawn = 'notify-send -a Tartarus "C hold" "(unassigned)"' }
 "Shift+c:Tap" = { Spawn = 'notify-send -a Tartarus "C mod tap" "(unassigned)"' }
 "Shift+c:LongTap" = { Spawn = 'notify-send -a Tartarus "C mod hold" "(unassigned)"' }
