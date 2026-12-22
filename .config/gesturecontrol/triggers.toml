@@ -7,11 +7,13 @@ gracePeriodMs = 200
 spreadThreshold = 0.4
 legacyBindings = false
 # Lowest palm-detector score that starts tracking a hand; lower picks a hand up sooner, with more false hands
-handDetectionConfidence = 0.5
+handDetectionConfidence = 0.3
 # Lowest hand-presence score that keeps a tracked hand; lower drops it less often, but can linger on a non-hand
-handPresenceConfidence = 0.5
+handPresenceConfidence = 0.2
 # Lowest frame-to-frame overlap score that keeps tracking; higher re-runs palm detection more often
-handTrackingConfidence = 0.5
+handTrackingConfidence = 0.2
+# Correct the color cast before hand tracking, so warm or tinted lighting doesn't hide the hand (recorded clips keep the camera's colors)
+handWhiteBalance = true
 
 [presence]
 checkHz = 2
@@ -228,3 +230,7 @@ picker = "rofi -dmenu -p gesture"
 # A continuous gesture's hand model takes over from the wheel at this many takes and held-out R^2
 minTakes = 5
 minR2 = 0.6
+# How long a flick or play/pause must lead before it fires; 0.1 s recovered missed flicks with no extra false fires in replay (2026-12-21)
+commitLeadS = 0.1
+# Re-check gestures against the library after each retrain (low priority); it decides which flicks are blocked while other gestures are being recorded (2026-12-21)
+replayAfterRetrain = true

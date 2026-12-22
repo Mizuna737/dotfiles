@@ -28,6 +28,8 @@ long_tap_ms = 200
 # Button 6 is the gesture clutch: hold it while gesturing. gestureControl hears
 # it go down and up, and its scroll ticks, over the Rubix event stream.
 "6" = "M6"
+# Button 2 held turns the scroll wheel into a media scrubber (see M2+Scroll below).
+"2" = "M2"
 
 [keybinds.device."1b1c:2b00"]
 # Button 1: region screenshot (was Super+Control+F1), with Shift the whole
@@ -37,12 +39,28 @@ long_tap_ms = 200
 # Button 5: stack the group (was Super+Control+F5); with Shift, the temporary
 # monitor-size stack (was Super+Control+Shift+F5).
 "5:Tap" = "ToggleStack"
+# Hold side key 5 and drag a window: left swaps it with the window it is
+# dropped on, right moves it into that window's group (or an empty column).
+"M5+LeftDrag" = "SwapWindow"
+"M5+RightDrag" = "MoveWindow"
+# Hold side key 5 and scroll to walk the stack under focus, wrapping at the ends.
+"M5+ScrollDown" = "StackNextWrapping"
+"M5+ScrollUp" = "StackPrevWrapping"
 "Shift+5:Tap" = "ToggleMaximize"
 # Unassigned (keyd sent Super+Control+F2.. which nothing binds).
 "2:Tap" = "NoOp"
+# Hold side key 2 and scroll to scrub the playing media 5 s per notch: up forward, down back.
+"M2+ScrollUp" = { Spawn = "playerctl position 5+" }
+"M2+ScrollDown" = { Spawn = "playerctl position 5-" }
 "3:Tap" = "NoOp"
 "4:Tap" = "NoOp"
 "6:Tap" = "NoOp"
+# Scrolling with button 6 held teaches gestureControl a continuous gesture; the
+# window under the pointer does not scroll.
+"M6+ScrollUp" = "NoOp"
+"M6+ScrollDown" = "NoOp"
+# Right click with button 6 held vetoes gestureControl's last model step (a false fire).
+"M6+RightClick" = "NoOp"
 "7:Tap" = "NoOp"
 "8:Tap" = "NoOp"
 "9:Tap" = "NoOp"
@@ -50,12 +68,6 @@ long_tap_ms = 200
 "minus:Tap" = "NoOp"
 # keyd's toggle(gameMode). The game layer (gameLayer.toml) also comes on by
 # itself while a window is fullscreen; this is the manual override either way.
-# Scrolling with button 6 held teaches gestureControl a continuous gesture; the
-# window under the pointer does not scroll.
-"M6+ScrollUp" = "NoOp"
-"M6+ScrollDown" = "NoOp"
-# Right click with button 6 held vetoes gestureControl's last model step (a false fire).
-"M6+RightClick" = "NoOp"
 "equal:Tap" = { ToggleLayer = "game" }
 
 # ------------------------------------------------------------ keyboards
